@@ -22,6 +22,7 @@ This guide follows its own recommendations: it has a clear purpose, predictable 
 - [Documentation definition of done](#documentation-definition-of-done)
 - [README template](#readme-template)
 - [Contributing to documentation](#contributing-to-documentation)
+- [Troubleshooting](#troubleshooting)
 - [References](#references)
 
 ## Quick start
@@ -395,6 +396,36 @@ Improvements are welcome when they make documentation more accurate, useful, acc
 5. Update related links, navigation, examples, and indexes in the same change.
 
 When adopting this guide in a repository, link it to the project’s contribution workflow, identify its maintainer, and review it whenever the supported documentation or hosting workflow changes.
+
+## Troubleshooting
+
+Common failure modes when maintaining documentation on GitHub and Gitea, and how to fix them:
+
+- **Broken links after restructuring.** Anchors are generated from heading text, so
+  renaming a heading silently breaks in-page links and links from other files. Run a
+  link checker (`lychee`, `markdown-link-check`, or a small CI job) over the whole
+  tree, not just the changed file, and fix anchors in the same commit as the rename.
+- **Content renders differently on GitHub vs Gitea.** GFM feature support varies by
+  platform and version (task lists, alerts/admonitions, footnotes, tables inside lists).
+  Render-check anything exotic on both hosts before relying on it; prefer plain tables,
+  fenced code blocks, and standard headings as the portable baseline.
+- **Docs have drifted from the code.** Symptoms: examples fail, versions are wrong,
+  flags no longer exist. Prevention: update docs in the same change as the behavior,
+  mark version-specific claims explicitly, and date-stamp or "last verified" anything
+  that can only be confirmed against a live system.
+- **Secrets committed in docs or examples.** Real tokens, passwords, or host details
+  pasted into a README or example output. Scrub the working tree, then treat the secret
+  as burned and rotate it — deleting the line in a new commit does not remove it from
+  history.
+- **Code blocks render as plain text.** A fenced block without a language tag gets no
+  syntax highlighting and weakens copy-paste fidelity. Tag every block (`bash`, `yaml`,
+  `json`, …); use `text` only when there is genuinely no language.
+- **Repo bloat from images and binaries.** Screenshots and archives committed directly
+  grow every clone forever. Keep large assets out of git (release attachments, a wiki,
+  or object storage) and reference them by URL; add blob patterns to `.gitignore`.
+- **The README and the docs directory disagree.** Pick one canonical home per topic
+  (see [Choose the right documentation home](#choose-the-right-documentation-home)) and
+  make the other a pointer, not a copy. Two copies always diverge.
 
 ## References
 
