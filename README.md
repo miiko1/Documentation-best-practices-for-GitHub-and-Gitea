@@ -320,4 +320,4 @@ Sources that informed this guide. Platform features vary by version and configur
 
 ## Contributing
 
-Fixes, additions, and platform-specific gotchas are welcome — open an issue or pull request in this repository. Keep changes portable (both platforms), tested (rendered and linked), and in the style this guide preaches.
+Fixes, additions, and platform-specific gotchas are welcome — open an issue or pull request in this repository. Keep changes portable (both platforms), tested (rendered and linked), and in the style this guide practices.
